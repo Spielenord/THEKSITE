@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watch Video - MiniTube</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0f0f0f;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .back-link {
+            color: #ff0000;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            transition: transform 0.3s;
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px);
+        }
+
+        .video-container {
+            background: #202020;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        video {
+            width: 100%;
+            border-radius: 8px;
+            background: #000;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .video-info {
+            margin-top: 20px;
+            padding: 20px;
+            background: #1a1a1a;
+            border-radius: 8px;
+        }
+
+        .video-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #fff;
+            word-break: break-word;
+        }
+
+        .video-actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .download-btn {
+            background: #ff0000;
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #cc0000;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+        }
+
+        .shortcuts {
+            margin-top: 30px;
+            padding: 20px;
+            background: #121212;
+            border-radius: 8px;
+            color: #aaa;
+        }
+
+        .shortcuts h3 {
+            color: #ff0000;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .shortcut-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .shortcut-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        kbd {
+            background: #303030;
+            border-radius: 4px;
+            padding: 5px 10px;
+            color: #fff;
+            font-family: monospace;
+            border: 1px solid #404040;
+            box-shadow: 0 2px 0 #1a1a1a;
+        }
+
+        .shortcut-desc {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #ff0000;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #ff0000;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">
+            <span>←</span>
+            Back to videos
+        </a>
+
+        <div class="video-container">
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <div>Loading video...</div>
+            </div>
+            
+            <video 
+                id="videoPlayer" 
+                controls 
+                autoplay 
+                playsinline
+                style="display: none;"
+                poster=""
+            >
+                <source src="" type="video/mp4">
+            </video>
+
+            <div class="video-info">
+                <h2 class="video-title" id="videoTitle"></h2>
+                <div class="video-actions">
+                    <a href="#" id="downloadLink" class="download-btn">
+                        <span>⬇️</span>
+                        Download
+                    </a>
+                </div>
+            </div>
+
+            <div class="shortcuts">
+                <h3>⌨️ Keyboard Shortcuts</h3>
+                <div class="shortcut-grid">
+                    <div class="shortcut-item">
+                        <kbd>Space</kbd> <span class="shortcut-desc">Play/Pause</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>F</kbd> <span class="shortcut-desc">Fullscreen</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>M</kbd> <span class="shortcut-desc">Mute</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>←</kbd> <span class="shortcut-desc">-10 seconds</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>→</kbd> <span class="shortcut-desc">+10 seconds</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>↑</kbd> <span class="shortcut-desc">Volume +10%</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>↓</kbd> <span class="shortcut-desc">Volume -10%</span>
+                    </div>
+                    <div class="shortcut-item">
+                        <kbd>0-9</kbd> <span class="shortcut-desc">Seek to 0%-90%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get video name from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const videoName = urlParams.get('v');
+
+        if (!videoName) {
+            window.location.href = '/';
+        }
+
+        const videoPlayer = document.getElementById('videoPlayer');
+        const loading = document.getElementById('loading');
+        const videoTitle = document.getElementById('videoTitle');
+        const downloadLink = document.getElementById('downloadLink');
+
+        // Set video info
+        videoTitle.textContent = decodeURIComponent(videoName);
+        downloadLink.href = `/video?v=${encodeURIComponent(videoName)}&download=1`;
+        
+        // Set video source
+        const videoSource = videoPlayer.querySelector('source');
+        videoSource.src = `/video?v=${encodeURIComponent(videoName)}`;
+        videoPlayer.poster = `/thumb?v=${encodeURIComponent(videoName)}`;
+
+        // Show video when loaded
+        videoPlayer.addEventListener('loadeddata', () => {
+            loading.style.display = 'none';
+            videoPlayer.style.display = 'block';
+        });
+
+        videoPlayer.addEventListener('error', () => {
+            loading.innerHTML = '<div>Failed to load video. <a href="/" style="color: #ff0000;">Go back</a></div>';
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Ignore if typing in input
+            if (e.target.matches('input, textarea, select')) {
+                return;
+            }
+
+            const video = videoPlayer;
+            const key = e.key.toLowerCase();
+
+            switch (key) {
+                case ' ':
+                case 'k':
+                    e.preventDefault();
+                    if (video.paused) {
+                        video.play();
+                    } else {
+                        video.pause();
+                    }
+                    break;
+
+                case 'f':
+                    e.preventDefault();
+                    if (document.fullscreenElement) {
+                        document.exitFullscreen();
+                    } else {
+                        video.requestFullscreen();
+                    }
+                    break;
+
+                case 'm':
+                    e.preventDefault();
+                    video.muted = !video.muted;
+                    break;
+
+                case 'arrowleft':
+                    e.preventDefault();
+                    video.currentTime = Math.max(0, video.currentTime - 10);
+                    break;
+
+                case 'arrowright':
+                    e.preventDefault();
+                    video.currentTime = Math.min(video.duration, video.currentTime + 10);
+                    break;
+
+                case 'arrowup':
+                    e.preventDefault();
+                    video.volume = Math.min(1, video.volume + 0.1);
+                    break;
+
+                case 'arrowdown':
+                    e.preventDefault();
+                    video.volume = Math.max(0, video.volume - 0.1);
+                    break;
+
+                default:
+                    // Number keys for seeking
+                    if (key >= '0' && key <= '9') {
+                        e.preventDefault();
+                        const percent = parseInt(key) / 10;
+                        video.currentTime = video.duration * percent;
+                    }
+                    break;
+            }
+        });
+
+        // Show volume when changed
+        videoPlayer.addEventListener('volumechange', () => {
+            showVolumeIndicator(videoPlayer.volume, videoPlayer.muted);
+        });
+
+        function showVolumeIndicator(volume, muted) {
+            // Remove existing indicator
+            const oldIndicator = document.querySelector('.volume-indicator');
+            if (oldIndicator) oldIndicator.remove();
+
+            // Create new indicator
+            const indicator = document.createElement('div');
+            indicator.className = 'volume-indicator';
+            indicator.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: rgba(0, 0, 0, 0.8);
+                color: white;
+                padding: 10px 20px;
+                border-radius: 25px;
+                border-left: 4px solid #ff0000;
+                z-index: 1000;
+                animation: fadeOut 2s forwards;
+            `;
+
+            const volumePercent = muted ? 0 : Math.round(volume * 100);
+            indicator.textContent = `Volume: ${volumePercent}% ${muted ? '(Muted)' : ''}`;
+
+            document.body.appendChild(indicator);
+
+            setTimeout(() => {
+                indicator.remove();
+            }, 2000);
+        }
+
+        // Add fadeOut animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                0% { opacity: 1; }
+                70% { opacity: 1; }
+                100% { opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Try to generate thumbnail if not exists
+        fetch(`/thumb?v=${encodeURIComponent(videoName)}`, { method: 'HEAD' })
+            .catch(() => {});
+
+        // Save watch history (optional)
+        try {
+            const history = JSON.parse(localStorage.getItem('watchHistory') || '[]');
+            history.unshift({
+                name: decodeURIComponent(videoName),
+                time: new Date().toISOString(),
+                url: window.location.href
+            });
+            localStorage.setItem('watchHistory', JSON.stringify(history.slice(0, 20)));
+        } catch (e) {
+            // Ignore localStorage errors
+        }
+    </script>
+</body>
+</html>
